@@ -1,0 +1,18 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1d2b31;font-family:Rubik,Arial,sans-serif;overflow:hidden}
+.stage{position:fixed;inset:0 0 44px 0;display:flex;align-items:center;justify-content:center}
+.deck{position:relative;width:1280px;height:720px;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--bg);border-radius:18px;padding:60px 80px 70px;display:none;flex-direction:row;align-items:center;gap:50px;color:#22313a;box-shadow:0 10px 40px rgba(0,0,0,.35);border-top:14px solid var(--c)}
+.slide.on{display:flex;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.emo{font-size:170px;line-height:1;background:#fff;border-radius:50%;width:280px;height:280px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 0 var(--c)}
+.body{flex:1}h1{font-size:68px;margin:.1em 0;color:var(--c)}h2{font-size:54px;margin:0 0 24px;color:var(--c)}
+ul{margin:0;padding-inline-start:36px}li{font-size:34px;line-height:1.45;margin:0 0 16px}
+.cover{flex-direction:column;justify-content:center;text-align:center}.cover .big{font-size:120px}.kick{font-size:30px;margin:0;color:#556}.lead{font-size:36px}
+.credits li{font-size:24px;margin:0 0 8px}.credits a{color:#1b4f72}.note{font-size:20px;color:#556}
+.src{position:absolute;bottom:18px;inset-inline:80px;margin:0;font-size:19px;color:#4b5a63}.src a{color:#1b4f72}
+.tools{position:fixed;top:8px;inset-inline-start:10px;z-index:20;display:flex;gap:8px}
+.tools a,.tools button,.ctrl button{font:inherit;font-size:15px;background:#ffffffdd;border:0;border-radius:20px;padding:6px 14px;color:#20343d;text-decoration:none;cursor:pointer}
+.ctrl{position:fixed;bottom:52px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:10px;align-items:center;color:#fff}
+.ctrl button{font-size:24px;padding:2px 16px}
+footer.credit-bar{position:fixed;bottom:0;left:0;right:0;height:44px;background:#20343d;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;z-index:1000}
+footer.credit-bar a{color:#bfe8ef;font-size:.9rem}
