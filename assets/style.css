@@ -136,7 +136,7 @@ th,td{border:1px solid #e1e8ea;padding:8px 10px;text-align:start;vertical-align:
 th{background:var(--sky)}
 .key{font-size:.95rem}
 .key td.ans{font-weight:700;color:var(--ok)}
-footer.credit-bar{position:fixed;bottom:0;left:0;right:0;height:var(--footer-h);background:#20343d;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;
+footer.credit-bar{position:static;min-height:var(--footer-h);padding-block:8px;background:#20343d;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;
   z-index:1000;font-size:1rem;box-shadow:0 -3px 12px rgba(0,0,0,.18);padding:0 10px}
 footer.credit-bar a{color:#bfe8ef;font-size:.9rem}
 .donebox{display:flex;align-items:center;gap:10px;margin:12px 0}

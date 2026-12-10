@@ -116,3 +116,12 @@ svg.map .sea{font:italic 600 13px Rubik,Arial,sans-serif;fill:#000;text-anchor:m
 }
 .mcr{font-size:.66em;margin:.5mm 0 1.5mm;color:#000}
 svg.map .sea{font:italic 600 15px Rubik,Arial,sans-serif;fill:#000;text-anchor:middle}
+
+/* phase1 item 37: no horizontal overflow on mobile (family book and worksheets) */
+@media screen and (max-width:640px){
+ .sheet .q, .sheet td, .sheet li{overflow-wrap:anywhere}
+ .shead .who{min-width:0;width:100%}
+ .shead .who span{white-space:normal}
+ .sheet [style*="margin:8mm 20mm"]{margin-left:4mm!important;margin-right:4mm!important}
+ .sheet [style*="margin:6mm 14mm"]{margin-left:2mm!important;margin-right:2mm!important}
+}
