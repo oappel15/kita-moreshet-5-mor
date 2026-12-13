@@ -125,3 +125,11 @@ svg.map .sea{font:italic 600 15px Rubik,Arial,sans-serif;fill:#000;text-anchor:m
  .sheet [style*="margin:8mm 20mm"]{margin-left:4mm!important;margin-right:4mm!important}
  .sheet [style*="margin:6mm 14mm"]{margin-left:2mm!important;margin-right:2mm!important}
 }
+
+/* phase2: no horizontal overflow at 360px in worksheet chapters 2-8 (screen only, print untouched) */
+@media screen and (max-width:640px){
+ .sheet div[style*="display:flex"]{flex-wrap:wrap}
+ .sheet div[style*="flex:1"]{flex:1 1 100%!important;min-width:0}
+ .sheet table.tb,.sheet table.cw{display:block;max-width:100%;overflow-x:auto}
+ .sheet .tb th,.sheet .tb td{padding:1mm 1.5mm}
+}

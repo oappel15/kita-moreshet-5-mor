@@ -102,6 +102,8 @@ h3{font-size:1.15rem;margin:1em 0 .4em}
 .quiz .fb.show{display:block}
 .quiz .fb.ok{background:#e7f7ee;color:#145c3c}
 .quiz .fb.no{background:#fff4e5;color:#7a4510}
+.quiz .fb.hint{background:#eaf3ff;color:#16427a}
+.quiz .opt:disabled:not(.correct):not(.wrong){opacity:.75;cursor:default}
 .quiz .summary{display:none}
 .quiz .summary.show{display:block}
 .progress{height:10px;background:#e3edf0;border-radius:99px;overflow:hidden;margin:8px 0}

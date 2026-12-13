@@ -149,39 +149,64 @@ function shuffleSeed(arr,seed){
 $$(".quiz[data-quiz]").forEach(function(box){
   var data; try{ data=JSON.parse($("#"+box.getAttribute("data-quiz")).textContent); }catch(e){ return; }
   var title=box.getAttribute("data-title")||"בוחן";
-  var answers=new Array(data.length), score=0, answered=0;
-  var list=document.createElement("div");
-  data.forEach(function(q,qi){
-    var d=document.createElement("div"); d.className="q"; d.setAttribute("data-q",qi);
-    var html='<h4>'+(qi+1)+'. '+esc(q.q)+'</h4><div class="opts">';
-    var order=shuffleSeed(q.o.map(function(_,i){return i;}), (qi+1)*7+data.length);
-    order.forEach(function(oi){ html+='<button type="button" class="opt" data-o="'+oi+'">'+esc(q.o[oi])+'</button>'; });
-    html+='</div><div class="fb" role="status" aria-live="polite"></div>';
-    d.innerHTML=html; list.appendChild(d);
-    $$(".opt",d).forEach(function(btn){
-      btn.addEventListener("click",function(){
-        var oi=+btn.getAttribute("data-o"); var fb=$(".fb",d);
-        $$(".opt",d).forEach(function(b){ b.disabled=true; if(+b.getAttribute("data-o")===q.a) b.classList.add("correct"); });
-        answers[qi]=oi; answered++;
-        if(oi===q.a){ score++; fb.className="fb show ok"; fb.innerHTML="<b>"+PRAISE[qi%PRAISE.length]+"</b> "+esc(q.e); }
-        else { btn.classList.add("wrong"); fb.className="fb show no"; fb.innerHTML="<b>"+LEARN[qi%LEARN.length]+"</b> התשובה הנכונה: <b>"+esc(q.o[q.a])+"</b>. "+esc(q.e); }
-        prog.style.width=(answered/data.length*100)+"%";
-        if(answered===data.length) finish();
-      });
-    });
-  });
+  var N=data.length, res=[], answered=0;
   var progWrap=document.createElement("div"); progWrap.className="progress"; progWrap.innerHTML="<span></span>";
   var prog=progWrap.firstChild;
-  box.appendChild(progWrap); box.appendChild(list);
-  var sum=document.createElement("div"); sum.className="summary card"; box.appendChild(sum);
+  var list=document.createElement("div");
+  var sum=document.createElement("div"); sum.className="summary card";
+  box.appendChild(progWrap); box.appendChild(list); box.appendChild(sum);
+  function lockAll(d,q){ $$(".opt",d).forEach(function(b){ b.disabled=true; if(+b.getAttribute("data-o")===q.a) b.classList.add("correct"); }); }
+  function done(qi,kind){
+    res[qi]=kind; answered++;
+    prog.style.width=(answered/N*100)+"%";
+    if(answered===N) finish();
+  }
+  function build(){
+    res=new Array(N); answered=0; list.innerHTML=""; sum.className="summary card"; sum.innerHTML=""; prog.style.width="0";
+    data.forEach(function(q,qi){
+      var d=document.createElement("div"); d.className="q"; d.setAttribute("data-q",qi);
+      var html='<h4>'+(qi+1)+'. '+esc(q.q)+'</h4><div class="opts">';
+      var order=shuffleSeed(q.o.map(function(_,i){return i;}), (qi+1)*7+N);
+      order.forEach(function(oi){ html+='<button type="button" class="opt" data-o="'+oi+'">'+esc(q.o[oi])+'</button>'; });
+      html+='</div><div class="fb" role="status" aria-live="polite"></div>';
+      d.innerHTML=html; list.appendChild(d);
+      var tries=0;
+      $$(".opt",d).forEach(function(btn){
+        btn.addEventListener("click",function(){
+          var oi=+btn.getAttribute("data-o"); var fb=$(".fb",d);
+          tries++;
+          if(oi===q.a){
+            lockAll(d,q);
+            fb.className="fb show ok";
+            fb.innerHTML=(tries===1?"<b>"+PRAISE[qi%PRAISE.length]+"</b> ":"<b>יפה מאוד, הרמז עזר! 💡</b> ")+esc(q.e);
+            done(qi,tries===1?"first":"second");
+          } else if(tries===1 && q.h){
+            btn.disabled=true; btn.classList.add("wrong");
+            fb.className="fb show hint";
+            fb.innerHTML="<b>כמעט! 💡 רמז:</b> "+esc(q.h)+" אפשר לנסות שוב.";
+          } else {
+            btn.classList.add("wrong"); lockAll(d,q);
+            fb.className="fb show no";
+            fb.innerHTML="<b>"+LEARN[qi%LEARN.length]+"</b> התשובה הנכונה: <b>"+esc(q.o[q.a])+"</b>. "+esc(q.e);
+            done(qi,"miss");
+          }
+        });
+      });
+    });
+  }
   function finish(){
-    var pct=Math.round(score/data.length*100), msg;
-    if(pct===100) msg="וואו! כל התשובות נכונות, כל הכבוד! 🏆";
+    var first=0, second=0, miss=[];
+    res.forEach(function(r,i){ if(r==="first") first++; else if(r==="second") second++; else miss.push(i); });
+    var okAll=first+second, pct=Math.round(okAll/N*100), msg;
+    if(first===N) msg="וואו! כל התשובות נכונות, כל הכבוד! 🏆";
     else if(pct>=70) msg="עבודה טובה מאוד! עברו על ההסברים של השאלות שהיו קשות, ואפשר לנסות שוב.";
     else if(pct>=40) msg="התחלה טובה! כדאי לחזור לטקסט ולסרטון של השיעור, לקרוא את ההסברים ולנסות שוב. כל ניסיון מלמד.";
     else msg="זה בסדר גמור לטעות, ככה לומדים! קראו שוב את הטקסט (אפשר גם להאזין לו), ונסו שוב. כל ניסיון מלמד, ואפשר לנסות שוב.";
     var te=LS.get("kitaTeacherEmail","");
-    sum.innerHTML='<h3>סיכום הבוחן: '+score+' מתוך '+data.length+'</h3><p>'+msg+'</p>'+
+    var review=miss.length?'<p>📚 כדאי לחזור על:</p><ul>'+miss.map(function(i){return '<li>'+(i+1)+'. '+esc(data[i].q)+'</li>';}).join("")+'</ul>':'';
+    sum.innerHTML='<h3>סיכום הבוחן: מה הצלחתי ומה כדאי לחזור עליו</h3>'+
+      '<p>✅ נכון בניסיון הראשון: <b>'+first+'</b> מתוך '+N+'</p>'+
+      '<p>💡 נכון אחרי רמז: <b>'+second+'</b></p>'+review+'<p>'+msg+'</p>'+
       '<h4>✉️ שליחת המשוב למורה</h4><p class="tts-note">ממלאים, לוחצים על הכפתור, ותוכנת המייל נפתחת עם המשוב מוכן. בודקים ולוחצים ״שליחה״.</p>'+
       '<p><label>המייל של המורה<br><input type="email" class="t-email" value="'+esc(te)+'" placeholder="teacher@example.com"></label></p>'+
       '<p><label>שם או כינוי (לא חובה)<br><input type="text" class="s-name" maxlength="40"></label></p>'+
@@ -189,16 +214,16 @@ $$(".quiz[data-quiz]").forEach(function(box){
       '<p><a class="btn warm send-mail" href="#">✉️ פתיחת מייל למורה</a> <button type="button" class="btn alt retry">🔄 לנסות שוב</button></p>'+
       '<p class="err mail-err" hidden>כדי לשלוח צריך לכתוב את המייל של המורה.</p>';
     sum.classList.add("show");
-    $(".retry",sum).addEventListener("click",function(){ location.reload(); });
+    $(".retry",sum).addEventListener("click",function(){ build(); box.scrollIntoView({behavior:"smooth",block:"start"}); });
     $(".send-mail",sum).addEventListener("click",function(ev){
       var em=$(".t-email",sum).value.trim();
       if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ ev.preventDefault(); $(".mail-err",sum).hidden=false; return; }
       LS.set("kitaTeacherEmail",em);
       var name=$(".s-name",sum).value.trim(), ref=$(".s-ref",sum).value.trim();
-      var lines=["שלום,","","זה המשוב שלי על "+title+":","ציון: "+score+" מתוך "+data.length+" ("+pct+"%)",""];
+      var lines=["שלום,","","זה המשוב שלי על "+title+":","נכון בניסיון הראשון: "+first+" מתוך "+N+", נכון אחרי רמז: "+second+" ("+pct+"% נכון בסך הכול)",""];
       data.forEach(function(q,qi){
-        var ok=answers[qi]===q.a;
-        lines.push((qi+1)+". "+(ok?"✓":"✗")+" "+q.q+(ok?"":" (התשובה הנכונה: "+q.o[q.a]+")"));
+        var r=res[qi], mark=r==="first"?"✓":(r==="second"?"✓ (אחרי רמז)":"✗");
+        lines.push((qi+1)+". "+mark+" "+q.q+(r==="miss"?" (התשובה הנכונה: "+q.o[q.a]+")":""));
       });
       if(ref){ lines.push("","מה למדתי / מה היה לי קשה:",ref); }
       lines.push("","תודה!", name?name:"");
@@ -206,6 +231,7 @@ $$(".quiz[data-quiz]").forEach(function(box){
       this.href="mailto:"+encodeURIComponent(em)+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(lines.join("\n"));
     });
   }
+  build();
 });
 
 /* ---------- Teacher gate ---------- */
