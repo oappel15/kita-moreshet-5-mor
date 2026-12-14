@@ -153,3 +153,27 @@ footer.credit-bar a{color:#bfe8ef;font-size:.9rem}
   body.print-annex .annex-wrap{display:block!important}
 }
 [hidden]{display:none!important}
+
+/* Phase 3: interactive aliyah map and resource boxes */
+.aliyah-map{margin:12px 0}
+.amap{width:100%;height:auto;background:#cfe6ef;border-radius:14px;border:2px solid #b9d3dc;display:block}
+.amap .route{fill:none;stroke:#b83f55;stroke-width:2.2;stroke-dasharray:7 6;opacity:.28}
+.amap .route.on{opacity:1;stroke-width:4}
+.amap .mk{cursor:pointer}
+.amap .mk circle{fill:#fff;stroke:#d0703f;stroke-width:3}
+.amap .mk text{font-size:17px;font-weight:700;fill:#26323a;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:4px;pointer-events:none}
+.amap .mk[aria-pressed=true] circle{fill:#f6c9a8}
+.amap .mk:focus circle,.amap .mk:hover circle{stroke:#1f7a8c;stroke-width:5}
+.amap .mk:focus{outline:none}
+.amap .isrlbl{font-size:19px;font-weight:700;fill:#155866;text-anchor:end;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.amap-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.amap-btn{padding:6px 12px;font-size:.95rem}
+.amap-btn[aria-pressed=true]{background:var(--sea);color:#fff}
+.amap-dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}
+.amap-dl dt{font-weight:700;color:var(--sea-d)}
+.amap-dl dd{margin:0}
+.tblwrap{overflow-x:auto}
+.res-links{margin:6px 0 0;padding-inline-start:22px}
+.res-links li{margin:3px 0}
+.morebox{border:2px solid #bfe1e7;background:#f2fafb}
+@media (max-width:640px){.amap .mk text{font-size:24px}.amap .isrlbl{font-size:26px}.amap-dl{grid-template-columns:1fr}}
