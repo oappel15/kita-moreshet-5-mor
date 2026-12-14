@@ -177,3 +177,19 @@ footer.credit-bar a{color:#bfe8ef;font-size:.9rem}
 .res-links li{margin:3px 0}
 .morebox{border:2px solid #bfe1e7;background:#f2fafb}
 @media (max-width:640px){.amap .mk text{font-size:24px}.amap .isrlbl{font-size:26px}.amap-dl{grid-template-columns:1fr}}
+
+/* Phase 3: attached resources */
+.attach-g{gap:12px}
+.attfig{margin:0;background:#fff;border:1px solid #e3e8ea;border-radius:12px;overflow:hidden}
+.attfig img{display:block;width:100%;height:190px;object-fit:contain;background:#f4f7f8}
+.attfig figcaption{padding:8px 10px;font-size:.92rem}
+.teachnote{background:#fff8e6;border:1px solid #f0dca8;border-radius:10px;padding:8px 12px;margin:10px 0}
+.comic{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0}
+.comic .panel{border:3px solid #26323a;border-radius:10px;background:#fffdf5;padding:8px;display:flex;flex-direction:column;gap:8px}
+.comic .scene{font-size:2.6rem;text-align:center;background:#dff0f4;border-radius:8px;padding:12px 4px;min-height:90px;display:flex;align-items:center;justify-content:center}
+.comic .bubble{margin:0;background:#fff;border:2px solid #26323a;border-radius:14px;padding:8px 10px;font-size:.98rem}
+.portmap{width:100%;height:auto;border-radius:12px;border:2px solid #b9d3dc;display:block;margin:8px 0}
+.keylist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.attach iframe{max-width:100%}
+@media (max-width:760px){.comic{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.comic{grid-template-columns:1fr}}
