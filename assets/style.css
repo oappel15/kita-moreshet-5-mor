@@ -193,3 +193,24 @@ footer.credit-bar a{color:#bfe8ef;font-size:.9rem}
 .attach iframe{max-width:100%}
 @media (max-width:760px){.comic{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:420px){.comic{grid-template-columns:1fr}}
+
+/* Phase 3b: חומרי הפרק במקום אחד */
+.chmat-lead{margin:0 0 10px;color:var(--muted)}
+.chmat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chmat-col{background:#f7fbfc;border:1px solid #d9e9ed;border-radius:12px;padding:8px 14px 12px;min-width:0}
+.chmat-col h3{margin:.3em 0 .4em;font-size:1.05rem}
+.chmat-wide{grid-column:1/-1}
+.chmat .res-links{padding-inline-start:20px}
+.chmat .res-links li{margin:7px 0;overflow-wrap:anywhere}
+.chmat .pill{font-size:.78rem;padding:1px 8px;margin-inline-start:4px}
+.chmat .ty{color:var(--muted);font-size:.85rem}
+.chmat-all{list-style:none;margin-inline-start:-20px!important}
+@media (max-width:820px){.chmat-grid{grid-template-columns:minmax(0,1fr)}}
+.chgroup{border-top:6px solid var(--c,#1f7a8c);background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 20px 14px;margin:16px 0}
+.chgroup h2{margin:.6em 0 .5em;font-size:1.3rem;color:var(--c,var(--sea-d))}
+.chgroup .res-links li{margin:7px 0;overflow-wrap:anywhere}
+.chgroup .pill{font-size:.78rem;padding:1px 8px;margin-inline-start:4px}
+.chgroup .ty{color:var(--muted);font-size:.85rem}
+.chgroup-link{margin:12px 0 0}
+.games-tabs .btn small{font-weight:400;opacity:.85}
+.games-tabs .btn small{white-space:nowrap}

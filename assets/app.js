@@ -276,7 +276,8 @@ if(gamesData){
     ({memory:memory,sort:sort,seq:seq,quizcont:quizcont})[g.type](g,stage);
     if(history.replaceState) history.replaceState(null,"","#"+id);
   }
-  $$(".games-tabs .btn").forEach(function(b){ b.addEventListener("click",function(){ show(b.getAttribute("data-game")); }); });
+  function focusStage(){ var c=stage.closest(".card"); if(c&&c.scrollIntoView) c.scrollIntoView({block:"start"}); }
+  $$(".games-tabs .btn").forEach(function(b){ b.addEventListener("click",function(){ show(b.getAttribute("data-game")); focusStage(); }); });
   function done(el,msg){ var p=document.createElement("p"); p.className="notice"; p.setAttribute("role","status"); p.innerHTML=msg+' <button type="button" class="btn alt">🔄 שוב</button>'; el.appendChild(p); $("button",p).addEventListener("click",function(){show(location.hash.slice(1));}); }
   function memory(g,el){
     var cards=[]; g.pairs.forEach(function(p,i){ cards.push({k:i,t:p[0]}); cards.push({k:i,t:p[1]}); });
@@ -370,5 +371,6 @@ if(gamesData){
     step();
   }
   show((location.hash||"").slice(1));
+  if(G[(location.hash||"").slice(1)]) focusStage();
 }
 })();
